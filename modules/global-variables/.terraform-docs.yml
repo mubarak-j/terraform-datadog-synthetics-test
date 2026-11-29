@@ -1,0 +1,6 @@
+formatter: markdown table
+sections:
+  hide: [providers]
+output:
+  file: README.md
+  mode: inject
