@@ -144,6 +144,150 @@ variable "assertions" {
   }
 }
 
+variable "api_steps" {
+  type = list(object({
+    name                         = string
+    allow_failure                = optional(bool)
+    exit_if_succeed              = optional(bool)
+    extracted_values_from_script = optional(string)
+    is_critical                  = optional(bool)
+    request_headers              = optional(map(string))
+    request_metadata             = optional(map(string))
+    request_query                = optional(map(string))
+    subtest_public_id            = optional(string)
+    subtype                      = optional(string)
+    value                        = optional(number)
+    assertions = optional(list(object({
+      type     = string
+      code     = optional(string)
+      operator = optional(string)
+      property = optional(string)
+      target   = optional(string)
+      target_mcp_capabilities = optional(object({
+        capabilities = list(string)
+      }))
+      targetjsonpath = optional(object({
+        jsonpath         = string
+        operator         = string
+        elementsoperator = optional(string)
+        targetvalue      = optional(string)
+      }))
+      targetjsonschema = optional(object({
+        jsonschema = string
+        metaschema = optional(string)
+      }))
+      targetxpath = optional(object({
+        operator    = string
+        xpath       = string
+        targetvalue = optional(string)
+      }))
+      timings_scope = optional(string)
+    })), [])
+    extracted_values = optional(list(object({
+      name = string
+      type = string
+      parser = object({
+        type  = string
+        value = optional(string)
+      })
+      field  = optional(string)
+      secure = optional(bool)
+    })), [])
+    request_basicauth = optional(object({
+      access_key               = optional(string)
+      access_token_url         = optional(string)
+      add_claims_exp           = optional(bool)
+      add_claims_iat           = optional(bool)
+      algorithm                = optional(string)
+      audience                 = optional(string)
+      client_id                = optional(string)
+      client_secret            = optional(string)
+      domain                   = optional(string)
+      expires_in               = optional(number)
+      header                   = optional(string)
+      password                 = optional(string)
+      payload                  = optional(string)
+      region                   = optional(string)
+      resource                 = optional(string)
+      scope                    = optional(string)
+      secret                   = optional(string)
+      secret_key               = optional(string)
+      service_name             = optional(string)
+      session_token            = optional(string)
+      token_api_authentication = optional(string)
+      token_prefix             = optional(string)
+      type                     = optional(string)
+      username                 = optional(string)
+      workstation              = optional(string)
+    }))
+    request_client_certificate = optional(object({
+      cert = object({
+        content  = optional(string)
+        filename = optional(string)
+      })
+      key = object({
+        content  = optional(string)
+        filename = optional(string)
+      })
+    }))
+    request_definition = optional(object({
+      accept_self_signed                = optional(bool)
+      allow_insecure                    = optional(bool)
+      body                              = optional(string)
+      body_type                         = optional(string)
+      call_type                         = optional(string)
+      check_certificate_revocation      = optional(bool)
+      disable_aia_intermediate_fetching = optional(bool)
+      dns_server                        = optional(string)
+      dns_server_port                   = optional(string)
+      follow_redirects                  = optional(bool)
+      form                              = optional(map(string))
+      host                              = optional(string)
+      http_version                      = optional(string)
+      is_message_base64_encoded         = optional(bool)
+      mcp_protocol_version              = optional(string)
+      message                           = optional(string)
+      method                            = optional(string)
+      no_saving_response_body           = optional(bool)
+      number_of_packets                 = optional(number)
+      persist_cookies                   = optional(bool)
+      plain_proto_file                  = optional(string)
+      port                              = optional(string)
+      servername                        = optional(string)
+      service                           = optional(string)
+      should_track_hops                 = optional(bool)
+      timeout                           = optional(number)
+      tool_args                         = optional(string)
+      tool_name                         = optional(string)
+      url                               = optional(string)
+    }))
+    request_files = optional(list(object({
+      name               = string
+      size               = number
+      type               = string
+      content            = optional(string)
+      encoding           = optional(string)
+      original_file_name = optional(string)
+    })), [])
+    request_proxy = optional(object({
+      url     = string
+      headers = optional(map(string))
+    }))
+    retry = optional(object({
+      count    = optional(number)
+      interval = optional(number)
+    }))
+  }))
+  default     = []
+  nullable    = false
+  description = "Steps of a multistep test. Must hold at least one step if `subtype` is `multi`, and must be empty otherwise."
+
+  validation {
+    condition     = var.subtype == "multi" ? length(var.api_steps) > 0 : length(var.api_steps) == 0
+    error_message = "api_steps must hold at least one step if subtype is \"multi\" and be empty otherwise."
+  }
+}
+
 variable "config_variables" {
   type = list(object({
     name    = string

@@ -176,6 +176,192 @@ resource "datadog_synthetics_test" "this" {
     }
   }
 
+  dynamic "api_step" {
+    for_each = var.api_steps
+    content {
+      name                         = api_step.value.name
+      allow_failure                = api_step.value.allow_failure
+      exit_if_succeed              = api_step.value.exit_if_succeed
+      extracted_values_from_script = api_step.value.extracted_values_from_script
+      is_critical                  = api_step.value.is_critical
+      request_headers              = api_step.value.request_headers
+      request_metadata             = api_step.value.request_metadata
+      request_query                = api_step.value.request_query
+      subtest_public_id            = api_step.value.subtest_public_id
+      subtype                      = api_step.value.subtype
+      value                        = api_step.value.value
+
+      dynamic "assertion" {
+        for_each = api_step.value.assertions
+        content {
+          type          = assertion.value.type
+          code          = assertion.value.code
+          operator      = assertion.value.operator
+          property      = assertion.value.property
+          target        = assertion.value.target
+          timings_scope = assertion.value.timings_scope
+
+          dynamic "target_mcp_capabilities" {
+            for_each = assertion.value.target_mcp_capabilities == null ? [] : [assertion.value.target_mcp_capabilities]
+            content {
+              capabilities = target_mcp_capabilities.value.capabilities
+            }
+          }
+
+          dynamic "targetjsonpath" {
+            for_each = assertion.value.targetjsonpath == null ? [] : [assertion.value.targetjsonpath]
+            content {
+              jsonpath         = targetjsonpath.value.jsonpath
+              operator         = targetjsonpath.value.operator
+              elementsoperator = targetjsonpath.value.elementsoperator
+              targetvalue      = targetjsonpath.value.targetvalue
+            }
+          }
+
+          dynamic "targetjsonschema" {
+            for_each = assertion.value.targetjsonschema == null ? [] : [assertion.value.targetjsonschema]
+            content {
+              jsonschema = targetjsonschema.value.jsonschema
+              metaschema = targetjsonschema.value.metaschema
+            }
+          }
+
+          dynamic "targetxpath" {
+            for_each = assertion.value.targetxpath == null ? [] : [assertion.value.targetxpath]
+            content {
+              operator    = targetxpath.value.operator
+              xpath       = targetxpath.value.xpath
+              targetvalue = targetxpath.value.targetvalue
+            }
+          }
+        }
+      }
+
+      dynamic "extracted_value" {
+        for_each = api_step.value.extracted_values
+        content {
+          name   = extracted_value.value.name
+          type   = extracted_value.value.type
+          field  = extracted_value.value.field
+          secure = extracted_value.value.secure
+
+          parser {
+            type  = extracted_value.value.parser.type
+            value = extracted_value.value.parser.value
+          }
+        }
+      }
+
+      dynamic "request_basicauth" {
+        for_each = api_step.value.request_basicauth == null ? [] : [api_step.value.request_basicauth]
+        content {
+          access_key               = request_basicauth.value.access_key
+          access_token_url         = request_basicauth.value.access_token_url
+          add_claims_exp           = request_basicauth.value.add_claims_exp
+          add_claims_iat           = request_basicauth.value.add_claims_iat
+          algorithm                = request_basicauth.value.algorithm
+          audience                 = request_basicauth.value.audience
+          client_id                = request_basicauth.value.client_id
+          client_secret            = request_basicauth.value.client_secret
+          domain                   = request_basicauth.value.domain
+          expires_in               = request_basicauth.value.expires_in
+          header                   = request_basicauth.value.header
+          password                 = request_basicauth.value.password
+          payload                  = request_basicauth.value.payload
+          region                   = request_basicauth.value.region
+          resource                 = request_basicauth.value.resource
+          scope                    = request_basicauth.value.scope
+          secret                   = request_basicauth.value.secret
+          secret_key               = request_basicauth.value.secret_key
+          service_name             = request_basicauth.value.service_name
+          session_token            = request_basicauth.value.session_token
+          token_api_authentication = request_basicauth.value.token_api_authentication
+          token_prefix             = request_basicauth.value.token_prefix
+          type                     = request_basicauth.value.type
+          username                 = request_basicauth.value.username
+          workstation              = request_basicauth.value.workstation
+        }
+      }
+
+      dynamic "request_client_certificate" {
+        for_each = api_step.value.request_client_certificate == null ? [] : [api_step.value.request_client_certificate]
+        content {
+          cert {
+            content  = request_client_certificate.value.cert.content
+            filename = request_client_certificate.value.cert.filename
+          }
+          key {
+            content  = request_client_certificate.value.key.content
+            filename = request_client_certificate.value.key.filename
+          }
+        }
+      }
+
+      dynamic "request_definition" {
+        for_each = api_step.value.request_definition == null ? [] : [api_step.value.request_definition]
+        content {
+          accept_self_signed                = request_definition.value.accept_self_signed
+          allow_insecure                    = request_definition.value.allow_insecure
+          body                              = request_definition.value.body
+          body_type                         = request_definition.value.body_type
+          call_type                         = request_definition.value.call_type
+          check_certificate_revocation      = request_definition.value.check_certificate_revocation
+          disable_aia_intermediate_fetching = request_definition.value.disable_aia_intermediate_fetching
+          dns_server                        = request_definition.value.dns_server
+          dns_server_port                   = request_definition.value.dns_server_port
+          follow_redirects                  = request_definition.value.follow_redirects
+          form                              = request_definition.value.form
+          host                              = request_definition.value.host
+          http_version                      = request_definition.value.http_version
+          is_message_base64_encoded         = request_definition.value.is_message_base64_encoded
+          mcp_protocol_version              = request_definition.value.mcp_protocol_version
+          message                           = request_definition.value.message
+          method                            = request_definition.value.method
+          no_saving_response_body           = request_definition.value.no_saving_response_body
+          number_of_packets                 = request_definition.value.number_of_packets
+          persist_cookies                   = request_definition.value.persist_cookies
+          plain_proto_file                  = request_definition.value.plain_proto_file
+          port                              = request_definition.value.port
+          servername                        = request_definition.value.servername
+          service                           = request_definition.value.service
+          should_track_hops                 = request_definition.value.should_track_hops
+          timeout                           = request_definition.value.timeout
+          tool_args                         = request_definition.value.tool_args
+          tool_name                         = request_definition.value.tool_name
+          url                               = request_definition.value.url
+        }
+      }
+
+      dynamic "request_file" {
+        for_each = api_step.value.request_files
+        content {
+          name               = request_file.value.name
+          size               = request_file.value.size
+          type               = request_file.value.type
+          content            = request_file.value.content
+          encoding           = request_file.value.encoding
+          original_file_name = request_file.value.original_file_name
+        }
+      }
+
+      dynamic "request_proxy" {
+        for_each = api_step.value.request_proxy == null ? [] : [api_step.value.request_proxy]
+        content {
+          url     = request_proxy.value.url
+          headers = request_proxy.value.headers
+        }
+      }
+
+      dynamic "retry" {
+        for_each = api_step.value.retry == null ? [] : [api_step.value.retry]
+        content {
+          count    = retry.value.count
+          interval = retry.value.interval
+        }
+      }
+    }
+  }
+
   dynamic "config_variable" {
     for_each = local.config_variables
     content {

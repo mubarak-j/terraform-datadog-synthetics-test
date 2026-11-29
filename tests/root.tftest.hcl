@@ -100,6 +100,7 @@ run "root_multi_assertions" {
   variables {
     subtype    = "multi"
     assertions = [{ type = "statusCode", operator = "is", target = "200" }]
+    api_steps  = [{ name = "s", request_definition = { url = "https://example.com" } }]
   }
   expect_failures = [var.assertions]
 }
