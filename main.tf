@@ -1,5 +1,23 @@
+module "secrets" {
+  source = "./modules/global-variables"
+
+  variables   = var.secrets
+  values      = var.secret_values
+  name_prefix = var.secret_name_prefix
+}
+
 locals {
-  config_variables = var.config_variables
+  secret_config_variables = [
+    for c in module.secrets.config_variables : {
+      name    = c.name
+      type    = c.type
+      id      = c.id
+      example = null
+      pattern = null
+      secure  = null
+    }
+  ]
+  config_variables = concat(local.secret_config_variables, var.config_variables)
 }
 
 resource "datadog_synthetics_test" "this" {

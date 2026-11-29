@@ -155,7 +155,12 @@ variable "config_variables" {
   }))
   default     = []
   nullable    = false
-  description = "Variables for the test configuration."
+  description = "Variables for the test configuration. Entries follow the ones the module creates from `secrets`, and no name can match a key of `secrets`."
+
+  validation {
+    condition     = alltrue([for c in var.config_variables : !contains(keys(var.secrets), c.name)])
+    error_message = "No config_variables name can match a key of secrets."
+  }
 }
 
 variable "options_list" {
@@ -280,4 +285,35 @@ variable "force_delete_dependencies" {
   type        = bool
   default     = null
   description = "If true, Terraform can delete the test even if SLOs or composite monitors reference it."
+}
+
+variable "secrets" {
+  type = map(object({
+    description = optional(string, "")
+    tags        = optional(list(string), [])
+    version     = optional(string)
+  }))
+  default     = {}
+  nullable    = false
+  description = "Secure global variables to create, keyed by short name. Each key becomes a `config_variable` the test refers to as `{{ KEY }}`. Set `version` to send the secret only when that version changes."
+}
+
+variable "secret_values" {
+  type        = map(string)
+  default     = {}
+  nullable    = false
+  ephemeral   = true
+  sensitive   = true
+  description = "Secret values, keyed exactly like `secrets`. Terraform never stores these in state or plan."
+}
+
+variable "secret_name_prefix" {
+  type        = string
+  default     = null
+  description = "Prefix for the Datadog global variable names, unique in the org. Required if `secrets` is not empty."
+
+  validation {
+    condition     = length(var.secrets) == 0 || (var.secret_name_prefix != null && var.secret_name_prefix != "")
+    error_message = "secret_name_prefix must be set and not empty when secrets is not empty."
+  }
 }
