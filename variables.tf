@@ -199,3 +199,85 @@ variable "options_list" {
   nullable    = false
   description = "Scheduling and alerting options. `tick_every` defaults to 300 seconds."
 }
+
+variable "request_basicauth" {
+  type = object({
+    access_key               = optional(string)
+    access_token_url         = optional(string)
+    add_claims_exp           = optional(bool)
+    add_claims_iat           = optional(bool)
+    algorithm                = optional(string)
+    audience                 = optional(string)
+    client_id                = optional(string)
+    client_secret            = optional(string)
+    domain                   = optional(string)
+    expires_in               = optional(number)
+    header                   = optional(string)
+    password                 = optional(string)
+    payload                  = optional(string)
+    region                   = optional(string)
+    resource                 = optional(string)
+    scope                    = optional(string)
+    secret                   = optional(string)
+    secret_key               = optional(string)
+    service_name             = optional(string)
+    session_token            = optional(string)
+    token_api_authentication = optional(string)
+    token_prefix             = optional(string)
+    type                     = optional(string)
+    username                 = optional(string)
+    workstation              = optional(string)
+  })
+  default     = null
+  description = "Authentication for the request. `type` is one of web, sigv4, ntlm, digest, oauth-client, oauth-rop, or jwt. The provider defaults it to web."
+}
+
+variable "request_client_certificate" {
+  type = object({
+    cert = object({
+      content  = optional(string)
+      filename = optional(string)
+    })
+    key = object({
+      content  = optional(string)
+      filename = optional(string)
+    })
+  })
+  default     = null
+  description = "Client certificate for the request. The key content reaches Terraform state."
+}
+
+variable "request_proxy" {
+  type = object({
+    url     = string
+    headers = optional(map(string))
+  })
+  default     = null
+  description = "Proxy for the request."
+}
+
+variable "request_files" {
+  type = list(object({
+    name               = string
+    size               = number
+    type               = string
+    content            = optional(string)
+    encoding           = optional(string)
+    original_file_name = optional(string)
+  }))
+  default     = []
+  nullable    = false
+  description = "Files to send as part of the request."
+}
+
+variable "variables_from_script" {
+  type        = string
+  default     = null
+  description = "JavaScript code that defines variables for an HTTP test."
+}
+
+variable "force_delete_dependencies" {
+  type        = bool
+  default     = null
+  description = "If true, Terraform can delete the test even if SLOs or composite monitors reference it."
+}

@@ -15,6 +15,74 @@ resource "datadog_synthetics_test" "this" {
   request_query    = var.request_query
   request_metadata = var.request_metadata
 
+  variables_from_script     = var.variables_from_script
+  force_delete_dependencies = var.force_delete_dependencies
+
+  dynamic "request_basicauth" {
+    for_each = var.request_basicauth == null ? [] : [var.request_basicauth]
+    content {
+      access_key               = request_basicauth.value.access_key
+      access_token_url         = request_basicauth.value.access_token_url
+      add_claims_exp           = request_basicauth.value.add_claims_exp
+      add_claims_iat           = request_basicauth.value.add_claims_iat
+      algorithm                = request_basicauth.value.algorithm
+      audience                 = request_basicauth.value.audience
+      client_id                = request_basicauth.value.client_id
+      client_secret            = request_basicauth.value.client_secret
+      domain                   = request_basicauth.value.domain
+      expires_in               = request_basicauth.value.expires_in
+      header                   = request_basicauth.value.header
+      password                 = request_basicauth.value.password
+      payload                  = request_basicauth.value.payload
+      region                   = request_basicauth.value.region
+      resource                 = request_basicauth.value.resource
+      scope                    = request_basicauth.value.scope
+      secret                   = request_basicauth.value.secret
+      secret_key               = request_basicauth.value.secret_key
+      service_name             = request_basicauth.value.service_name
+      session_token            = request_basicauth.value.session_token
+      token_api_authentication = request_basicauth.value.token_api_authentication
+      token_prefix             = request_basicauth.value.token_prefix
+      type                     = request_basicauth.value.type
+      username                 = request_basicauth.value.username
+      workstation              = request_basicauth.value.workstation
+    }
+  }
+
+  dynamic "request_client_certificate" {
+    for_each = var.request_client_certificate == null ? [] : [var.request_client_certificate]
+    content {
+      cert {
+        content  = request_client_certificate.value.cert.content
+        filename = request_client_certificate.value.cert.filename
+      }
+      key {
+        content  = request_client_certificate.value.key.content
+        filename = request_client_certificate.value.key.filename
+      }
+    }
+  }
+
+  dynamic "request_proxy" {
+    for_each = var.request_proxy == null ? [] : [var.request_proxy]
+    content {
+      url     = request_proxy.value.url
+      headers = request_proxy.value.headers
+    }
+  }
+
+  dynamic "request_file" {
+    for_each = var.request_files
+    content {
+      name               = request_file.value.name
+      size               = request_file.value.size
+      type               = request_file.value.type
+      content            = request_file.value.content
+      encoding           = request_file.value.encoding
+      original_file_name = request_file.value.original_file_name
+    }
+  }
+
   dynamic "request_definition" {
     for_each = var.request_definition == null ? [] : [var.request_definition]
     content {
