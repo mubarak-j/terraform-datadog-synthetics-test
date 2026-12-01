@@ -16,10 +16,6 @@ terraform plan
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11 |
 | <a name="requirement_datadog"></a> [datadog](#requirement\_datadog) | >= 4.26.0 |
 
-## Providers
-
-No providers.
-
 ## Modules
 
 | Name | Source | Version |
