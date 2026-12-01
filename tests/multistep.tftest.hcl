@@ -94,3 +94,37 @@ run "steps_on_http" {
   }
   expect_failures = [var.api_steps]
 }
+
+run "multi_step_extras" {
+  command = plan
+  variables {
+    subtype = "multi"
+    api_steps = [{
+      name               = "upload"
+      request_definition = { method = "POST", url = "https://example.com/upload" }
+      request_files      = [{ name = "a.txt", size = 5, type = "text/plain", content = "hello" }]
+      retry              = { count = 2, interval = 300 }
+      request_proxy      = { url = "https://proxy.example.com", headers = { "X-Proxy" = "1" } }
+      request_client_certificate = {
+        cert = { content = "placeholder-cert", filename = "client.crt" }
+        key  = { content = "placeholder-key", filename = "client.key" }
+      }
+    }]
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.api_step[0].request_file[0].name == "a.txt"
+    error_message = "The step file name must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.api_step[0].retry[0].count == 2 && datadog_synthetics_test.this.api_step[0].retry[0].interval == 300
+    error_message = "The step retry must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.api_step[0].request_proxy[0].url == "https://proxy.example.com"
+    error_message = "The step proxy url must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.api_step[0].request_client_certificate[0].cert[0].filename == "client.crt"
+    error_message = "The step certificate filename must reach the provider."
+  }
+}
