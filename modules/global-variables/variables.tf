@@ -1,5 +1,5 @@
 variable "variables" {
-  description = "Secure global variables to create, keyed by short name, where each key must be uppercase letters, digits, and underscores. Set `version` to send the secret only when that version changes."
+  description = "Secure global variables to create, keyed by short name. Each key must use only uppercase letters, digits, and `_`. If you set `version`, the module sends the secret only when that version changes."
   type = map(object({
     description = optional(string, "")
     tags        = optional(list(string), [])
@@ -29,7 +29,7 @@ variable "values" {
 }
 
 variable "name_prefix" {
-  description = "Optional prefix for the Datadog variable names. It is uppercased with runs of other characters turned into one underscore, and its first letter or digit must be a letter."
+  description = "Optional prefix for the Datadog variable names. The module uppercases it and turns each run of other characters into one `_`. Its first letter or digit must be a letter."
   type        = string
   default     = null
 

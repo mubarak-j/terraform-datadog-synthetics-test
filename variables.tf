@@ -136,7 +136,7 @@ variable "assertions" {
   }))
   default     = []
   nullable    = false
-  description = "Assertions the test checks. Must be empty if `subtype` is `multi`."
+  description = "Assertions the test checks. If `subtype` is `multi`, this list must be empty."
 
   validation {
     condition     = var.subtype != "multi" || length(var.assertions) == 0
@@ -280,7 +280,7 @@ variable "api_steps" {
   }))
   default     = []
   nullable    = false
-  description = "Steps of a multistep test. Must hold at least one step if `subtype` is `multi`, and must be empty otherwise."
+  description = "Steps of a multistep test. If `subtype` is `multi`, this list must hold at least one step. Otherwise it must be empty."
 
   validation {
     condition     = var.subtype == "multi" ? length(var.api_steps) > 0 : length(var.api_steps) == 0
@@ -299,7 +299,7 @@ variable "config_variables" {
   }))
   default     = []
   nullable    = false
-  description = "Variables for the test configuration. Entries follow the ones the module creates from `secrets`, and no name can match a key of `secrets`."
+  description = "Extra variables for the test. They come after the variables that the module creates from `secrets`. No name can match a key of `secrets`."
 
   validation {
     condition     = alltrue([for c in var.config_variables : !contains(keys(var.secrets), c.name)])
@@ -439,7 +439,7 @@ variable "secrets" {
   }))
   default     = {}
   nullable    = false
-  description = "Secure global variables to create, keyed by short name. Each key becomes a `config_variable` the test refers to as `{{ KEY }}`. Set `version` to send the secret only when that version changes."
+  description = "Secure global variables to create, keyed by short name. Each key becomes a `config_variable` that the test uses as `{{ KEY }}`. If you set `version`, the module sends the secret only when that version changes."
 }
 
 variable "secret_values" {
@@ -454,7 +454,7 @@ variable "secret_values" {
 variable "secret_name_prefix" {
   type        = string
   default     = null
-  description = "Prefix for the Datadog global variable names, unique in the org. Required if `secrets` is not empty."
+  description = "Prefix for the Datadog global variable names, unique in the org. If `secrets` is not empty, this input is required."
 
   validation {
     condition     = length(var.secrets) == 0 || (var.secret_name_prefix != null && var.secret_name_prefix != "")

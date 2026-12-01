@@ -29,9 +29,9 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Optional prefix for the Datadog variable names. It is uppercased with runs of other characters turned into one underscore, and its first letter or digit must be a letter. | `string` | `null` | no |
+| <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Optional prefix for the Datadog variable names. The module uppercases it and turns each run of other characters into one `_`. Its first letter or digit must be a letter. | `string` | `null` | no |
 | <a name="input_values"></a> [values](#input\_values) | Secret values, keyed exactly like `variables`. Terraform never stores these in state or plan. | `map(string)` | `{}` | no |
-| <a name="input_variables"></a> [variables](#input\_variables) | Secure global variables to create, keyed by short name, where each key must be uppercase letters, digits, and underscores. Set `version` to send the secret only when that version changes. | <pre>map(object({<br/>    description = optional(string, "")<br/>    tags        = optional(list(string), [])<br/>    version     = optional(string)<br/>  }))</pre> | `{}` | no |
+| <a name="input_variables"></a> [variables](#input\_variables) | Secure global variables to create, keyed by short name. Each key must use only uppercase letters, digits, and `_`. If you set `version`, the module sends the secret only when that version changes. | <pre>map(object({<br/>    description = optional(string, "")<br/>    tags        = optional(list(string), [])<br/>    version     = optional(string)<br/>  }))</pre> | `{}` | no |
 
 ## Outputs
 
