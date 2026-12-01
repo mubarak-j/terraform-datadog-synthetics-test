@@ -15,6 +15,10 @@ run "auth_web" {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "web"
     error_message = "request_basicauth type must reach the provider."
   }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].password == "placeholder-pass"
+    error_message = "request_basicauth password must reach the provider."
+  }
 }
 
 run "auth_sigv4" {
@@ -25,6 +29,14 @@ run "auth_sigv4" {
   assert {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "sigv4"
     error_message = "request_basicauth type must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].access_key == "placeholder-ak"
+    error_message = "request_basicauth access_key must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].secret_key == "placeholder-sk"
+    error_message = "request_basicauth secret_key must reach the provider."
   }
 }
 
@@ -37,6 +49,10 @@ run "auth_ntlm" {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "ntlm"
     error_message = "request_basicauth type must reach the provider."
   }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].password == "placeholder-pass"
+    error_message = "request_basicauth password must reach the provider."
+  }
 }
 
 run "auth_digest" {
@@ -47,6 +63,10 @@ run "auth_digest" {
   assert {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "digest"
     error_message = "request_basicauth type must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].password == "placeholder-pass"
+    error_message = "request_basicauth password must reach the provider."
   }
 }
 
@@ -59,6 +79,10 @@ run "auth_oauth_client" {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "oauth-client"
     error_message = "request_basicauth type must reach the provider."
   }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].client_secret == "placeholder-cs"
+    error_message = "request_basicauth client_secret must reach the provider."
+  }
 }
 
 run "auth_oauth_rop" {
@@ -70,6 +94,14 @@ run "auth_oauth_rop" {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "oauth-rop"
     error_message = "request_basicauth type must reach the provider."
   }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].client_secret == "placeholder-cs"
+    error_message = "request_basicauth client_secret must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].password == "placeholder-pass"
+    error_message = "request_basicauth password must reach the provider."
+  }
 }
 
 run "auth_jwt" {
@@ -80,6 +112,10 @@ run "auth_jwt" {
   assert {
     condition     = datadog_synthetics_test.this.request_basicauth[0].type == "jwt"
     error_message = "request_basicauth type must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_basicauth[0].secret == "placeholder-jwt"
+    error_message = "request_basicauth secret must reach the provider."
   }
 }
 
