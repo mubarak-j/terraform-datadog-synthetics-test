@@ -104,3 +104,22 @@ run "root_multi_assertions" {
   }
   expect_failures = [var.assertions]
 }
+
+run "root_null_maps" {
+  command = plan
+  variables {
+    request_definition = { method = "GET", url = "https://example.com" }
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_headers == null
+    error_message = "request_headers must reach the provider as null."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_query == null
+    error_message = "request_query must reach the provider as null."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_metadata == null
+    error_message = "request_metadata must reach the provider as null."
+  }
+}
