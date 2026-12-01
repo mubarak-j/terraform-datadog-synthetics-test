@@ -104,3 +104,53 @@ run "root_multi_assertions" {
   }
   expect_failures = [var.assertions]
 }
+
+run "root_null_maps" {
+  command = plan
+  variables {
+    request_definition = { method = "GET", url = "https://example.com" }
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_headers == null
+    error_message = "request_headers must reach the provider as null."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_query == null
+    error_message = "request_query must reach the provider as null."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.request_metadata == null
+    error_message = "request_metadata must reach the provider as null."
+  }
+}
+
+run "root_config_retry_scheduling" {
+  command = plan
+  variables {
+    request_definition = { method = "GET", url = "https://example.com" }
+    config_variables   = [{ name = "REGION", type = "text", example = "us", pattern = "us" }]
+    options_list = {
+      retry = { count = 2, interval = 300 }
+      scheduling = {
+        timezone   = "America/New_York"
+        timeframes = [{ day = 1, from = "07:00", to = "16:00" }]
+      }
+    }
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.config_variable[0].name == "REGION" && datadog_synthetics_test.this.config_variable[0].type == "text" && datadog_synthetics_test.this.config_variable[0].pattern == "us"
+    error_message = "config_variables must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.options_list[0].retry[0].count == 2 && datadog_synthetics_test.this.options_list[0].retry[0].interval == 300
+    error_message = "options_list.retry must reach the provider."
+  }
+  assert {
+    condition     = datadog_synthetics_test.this.options_list[0].scheduling[0].timezone == "America/New_York"
+    error_message = "options_list.scheduling timezone must reach the provider."
+  }
+  assert {
+    condition     = one([for t in datadog_synthetics_test.this.options_list[0].scheduling[0].timeframes : t.from]) == "07:00"
+    error_message = "options_list.scheduling timeframes must reach the provider."
+  }
+}

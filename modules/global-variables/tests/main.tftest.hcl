@@ -47,6 +47,17 @@ run "gv_prefix_null" {
   }
 }
 
+run "gv_prefix_empty" {
+  command = plan
+  variables {
+    name_prefix = ""
+  }
+  assert {
+    condition     = datadog_synthetics_global_variable.this["API_TOKEN"].name == "API_TOKEN"
+    error_message = "bad name"
+  }
+}
+
 run "gv_version" {
   command = plan
   variables {

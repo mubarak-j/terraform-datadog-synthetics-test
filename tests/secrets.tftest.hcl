@@ -23,6 +23,10 @@ run "secret_basic" {
     condition     = datadog_synthetics_test.this.config_variable[0].name == "API_TOKEN"
     error_message = "The config_variable name must be the short key."
   }
+  assert {
+    condition     = datadog_synthetics_test.this.config_variable[0].type == "global"
+    error_message = "The config_variable type must be global."
+  }
 }
 
 run "secret_order" {
